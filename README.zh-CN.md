@@ -112,6 +112,14 @@ DeepSeek Harness(dsh)Web 客户端 · Node.js ≥ 18。CSS 针对当前 harness 
 | 收起/展开工作区侧栏 | `⌘\` | `Ctrl+\` |
 | 打开详情面板 | `⌘J` | `Ctrl+J` |
 
+## 故障排查
+
+**全新安装后提示 "Failed to load plugins / bundle script … failed to load"**:浏览器没能拉取到插件的 `client.js`——通常是网络连接中断(与安装时 `codeload.github.com … error 23` 超时同因),不是代码错误。
+
+1. 刷新页面(`⌘R` / `Ctrl+R`)。如果浏览器缓存了不完整的下载,用硬刷新(`⌘⇧R` / `Ctrl+Shift+R`)清除。
+2. 仍失败的话,验证 bundle 是否正常提供:打开 `http://127.0.0.1:3080/plugins/dsh-workbench-ui/client.js`——应返回脚本内容而非错误页。
+3. 用本地副本重新安装,排除 GitHub 下载不完整(见 [安装](#安装))。
+
 ## 许可
 
 MIT。本项目是 DeepSeek Harness 的独立社区插件;产品及其品牌归原所有者。

@@ -112,6 +112,14 @@ No telemetry, no analytics, no external requests. All values come from your loca
 | Toggle workspace sidebar | `⌘\` | `Ctrl+\` |
 | Toggle details panel | `⌘J` | `Ctrl+J` |
 
+## Troubleshooting
+
+**"Failed to load plugins / bundle script … failed to load"** after a fresh install: the browser could not fetch the plugin's `client.js` — usually a dropped network connection (same cause as `codeload.github.com … error 23` install timeouts), not a code error.
+
+1. Reload the page (`⌘R` / `Ctrl+R`). If the browser had cached a partial download, a hard reload (`⌘⇧R` / `Ctrl+Shift+R`) clears it.
+2. If it still fails, verify the bundle is served: open `http://127.0.0.1:3080/plugins/dsh-workbench-ui/client.js` — it should return the script, not an error page.
+3. Reinstall from a local copy to rule out a partial GitHub download (see [Install](#install)).
+
 ## License
 
 MIT. This is an independent community plugin for DeepSeek Harness; the product and its brand belong to their respective owners.
