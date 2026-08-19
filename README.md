@@ -69,13 +69,31 @@ dsh plugin --profile web add https://github.com/seedaylight/dsh-workbench-ui.git
 
 If this fails with a download timeout (`codeload.github.com … error 23`), just use the local-copy method above — it avoids the tarball download entirely. The plugin has no build scripts, so a pnpm `allowBuilds` warning printed alongside a failure can be ignored; retry or switch to the local method.
 
-The host half registers two same-origin endpoints (`/__dsh-workbench-ui__/health`, `/__dsh-workbench-ui__/snapshot`); the client polls the snapshot once per second.
-
 ## Uninstall
 
 ```bash
 dsh plugin --profile web remove dsh-workbench-ui
 ```
+
+## Getting started
+
+After installing, restart the web GUI and reload the page — the workbench UI appears automatically, no switch or config needed.
+
+1. **Stop the running web instance** (Ctrl+C in the terminal where `dsh web` runs, or kill its process).
+2. **Start it again**: `dsh web`.
+3. **Reload the browser** (the page at `http://127.0.0.1:3080`, or whatever URL dsh printed).
+
+Once loaded, the session view becomes a workbench:
+
+- **Agent Core** — current task + live six-stage pipeline `ANALYZE → PLAN → EXECUTE → OBSERVE → VERIFY → COMPLETE`, driven by real session events.
+- **Telemetry field** — far / mid / near layers (`SRC / Δ / SYNC / PROC / NODE / EXEC / MEM / OS`), real values only.
+- **Command console** — replaces the chat input (the model menu stays usable).
+- **Status bar** — git, model, tokens, runtime, agent state at the bottom.
+- **Command palette** — `⌘K` / `Ctrl+K`.
+- **Privacy mask** — `⌘⇧P` / `Ctrl+Shift+P` for clean screenshots.
+- **Themes** — light/dark follow the OS `prefers-color-scheme`, no toggle in the UI.
+
+The host half registers two same-origin endpoints (`/__dsh-workbench-ui__/health`, `/__dsh-workbench-ui__/snapshot`); the client polls the snapshot once per second.
 
 ## Requirements
 

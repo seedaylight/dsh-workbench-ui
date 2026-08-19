@@ -69,13 +69,31 @@ dsh plugin --profile web add https://github.com/seedaylight/dsh-workbench-ui.git
 
 如果提示下载超时(`codeload.github.com … error 23`),改用上面的本地副本方式即可——它完全不经过 tar.gz 下载。插件没有构建脚本,因此安装失败时打印的 pnpm `allowBuilds` 提示可以忽略;重试或改用本地方式即可。
 
-宿主端在 harness web 服务器上注册两个同源端点(`/__dsh-workbench-ui__/health`、`/__dsh-workbench-ui__/snapshot`);客户端每秒轮询一次快照。
-
 ## 卸载
 
 ```bash
 dsh plugin --profile web remove dsh-workbench-ui
 ```
+
+## 开始使用
+
+安装后重启 web GUI 并刷新页面即可,工作台 UI 会自动出现,无需任何开关或配置。
+
+1. **停止正在运行的 web 实例**(在运行 `dsh web` 的终端按 Ctrl+C,或结束其进程)。
+2. **重新启动**:`dsh web`。
+3. **刷新浏览器**(`http://127.0.0.1:3080`,或 dsh 打印的地址)。
+
+加载后,会话视图会变成一张工作台:
+
+- **Agent Core** —— 当前任务 + 实时六阶段流水线 `ANALYZE → PLAN → EXECUTE → OBSERVE → VERIFY → COMPLETE`,全部由真实会话事件驱动。
+- **遥测场** —— 远 / 中 / 近三层深度(`SRC / Δ / SYNC / PROC / NODE / EXEC / MEM / OS`),仅真实数值。
+- **命令控制台** —— 取代聊天输入框(模型切换菜单仍可用)。
+- **状态栏** —— 底部显示 Git、模型、令牌、运行时长与 Agent 状态。
+- **命令面板** —— `⌘K` / `Ctrl+K`。
+- **截图隐私模式** —— `⌘⇧P` / `Ctrl+Shift+P`,一键模糊项目/会话名与遥测。
+- **主题** —— 浅色/深色跟随系统 `prefers-color-scheme`,界面不提供开关。
+
+宿主端在 harness web 服务器上注册两个同源端点(`/__dsh-workbench-ui__/health`、`/__dsh-workbench-ui__/snapshot`);客户端每秒轮询一次快照。
 
 ## 环境要求
 
