@@ -55,16 +55,16 @@
 **从 GitHub 安装(推荐):**
 
 ```bash
-dsh plugin --profile <profile> add https://github.com/seedaylight/dsh-workbench-ui.git
+dsh plugin --profile web add https://github.com/seedaylight/dsh-workbench-ui.git
 ```
 
-macOS、Windows(PowerShell 或 cmd)、Linux 均可用,`dsh plugin` 命令完全一致。
+如果你使用其他 profile(`default`、`tui` 等),把 `web` 换成你的 profile 名。macOS、Windows(PowerShell 或 cmd)、Linux 均可用,`dsh plugin` 命令完全一致。
 
 **本地副本安装**(用于开发或离线环境):
 
 ```bash
 git clone https://github.com/seedaylight/dsh-workbench-ui.git
-dsh plugin --profile <profile> add ./dsh-workbench-ui
+dsh plugin --profile web add ./dsh-workbench-ui
 ```
 
 Windows 上同样在 PowerShell 中使用以上命令;在 cmd 中,将 `./dsh-workbench-ui` 换成 `dsh-workbench-ui`(或绝对路径)。
@@ -74,7 +74,7 @@ Windows 上同样在 PowerShell 中使用以上命令;在 cmd 中,将 `./dsh-wor
 ## 卸载
 
 ```bash
-dsh plugin remove dsh-workbench-ui
+dsh plugin --profile web remove dsh-workbench-ui
 ```
 
 ## 环境要求

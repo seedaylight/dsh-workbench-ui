@@ -55,16 +55,16 @@ Both themes share one semantic token system and follow the OS `prefers-color-sch
 **From GitHub (recommended):**
 
 ```bash
-dsh plugin --profile <profile> add https://github.com/seedaylight/dsh-workbench-ui.git
+dsh plugin --profile web add https://github.com/seedaylight/dsh-workbench-ui.git
 ```
 
-Works on macOS, Windows (PowerShell or cmd), and Linux — the `dsh plugin` command is identical.
+Replace `web` with your profile name if you use another one (`default`, `tui`, …). Works on macOS, Windows (PowerShell or cmd), and Linux — the `dsh plugin` command is identical.
 
 **From a local copy** (for development or offline use):
 
 ```bash
 git clone https://github.com/seedaylight/dsh-workbench-ui.git
-dsh plugin --profile <profile> add ./dsh-workbench-ui
+dsh plugin --profile web add ./dsh-workbench-ui
 ```
 
 On Windows, use the same commands in PowerShell; in cmd, replace `./dsh-workbench-ui` with `dsh-workbench-ui` (or an absolute path).
@@ -74,7 +74,7 @@ The host half registers two same-origin endpoints (`/__dsh-workbench-ui__/health
 ## Uninstall
 
 ```bash
-dsh plugin remove dsh-workbench-ui
+dsh plugin --profile web remove dsh-workbench-ui
 ```
 
 ## Requirements
