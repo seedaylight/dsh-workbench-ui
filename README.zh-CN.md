@@ -1,0 +1,86 @@
+# dsh-workbench-ui
+
+> [English](README.md) · [中文](#readme-zh-cn)
+
+**dsh-workbench-ui** 是 **DeepSeek Harness** 的 UI 插件。它把默认的聊天界面换成工作台式布局:任务面板与六阶段流水线、遥测场、命令控制台。浅色/深色主题跟随系统设置。界面上的所有数值都来自实时会话——没有定时器,没有伪造状态。
+
+![暗色](preview/dark.png) · ![浅色](preview/light.png)
+
+![暗色状态条](preview/dark-status.png) · ![浅色状态条](preview/light-status.png)
+
+> 上图为真实截图。用浏览器打开 `preview/preview.html`,可在右下角切换浅色/深色,自行截图。
+
+---
+
+## 概览
+
+- 对话变成**过程流**:`INPUT` 块、实时 `REASONING` 时间线、工具卡、`RESULT` 块。
+- 常驻 **Agent Core** 面板:当前任务 + 真实六阶段流水线 `ANALYZE → PLAN → EXECUTE → OBSERVE → VERIFY → COMPLETE`,全部由真实会话事件驱动,绝不用定时器伪造。
+- 三层深度的**遥测场**(`SRC / Δ / SYNC / PROC / NODE / EXEC / MEM / OS`),全部真实数值,带轻微鼠标视差。
+- 克制的**命令控制台**取代聊天输入框;模型切换菜单完全可用。
+
+## 功能
+
+- **真实状态机** —— 阶段来自持久化会话日志(`reasoning-delta`、`tool/call`、`tool/result`、`assistant/message`、`request/context`)及 `agent.phase.kind`(completed / error / cancelled / waiting)。无伪造状态,无假 loading。
+- **Agent Core** —— 任务 + 六节点流水线(✓ 完成 / ● 当前 / ○ 等待 / × 故障)+ 实时进程行(真光标)+ 工具扇出(`AGENT ● → read ✓ → bash ◐ …`)。
+- **Reasoning 即信号** —— 垂直时间线、节点标记、逐行入场动画、历史衰减、闪烁光标、一次性扫描线。
+- **工具 / 终端 / DIFF 视觉** —— 平铺工程卡、终端流式光标、逐行 diff 揭示。
+- **遥测场** —— 远 / 中 / 近三层深度,仅真实数据,随 Agent 状态变化。
+- **签名标识** —— 原创 `[ · ]` 方括号-节点-对角线标识 + 大字距 wordmark。
+- **系统芯片与状态栏** —— 顶部系统与 Agent 状态;底部 Git、模型、令牌与运行时长。
+- **命令面板** —— `⌘K`(纯键盘,无 UI 元素)。
+- **截图隐私模式** —— `⌘⇧P` 一键模糊项目/会话名、路径与遥测数据,方便截图(纯视觉蒙版,数据不动)。
+- **性能** —— 全部特效为 CSS transform / opacity / background-position;完整支持 `prefers-reduced-motion`。
+
+## 设计细节
+
+- 字体:界面 Inter / Geist;代码、日志、数字与元数据 JetBrains Mono / IBM Plex Mono。
+- 边框:1px 发丝线;圆角 4–8px,工作区 0。用边框而非阴影建立结构。
+- 动效:快、准、机械,每一个动画都有功能。
+- 深度:环境背景 → 计算场 → 工作台表面 → 活动进程 → 交互。
+- 全部视觉为程序化生成(CSS 渐变 + 内联 SVG),无第三方素材、无壁纸、无复制布局。
+
+## 浅色模式
+
+明亮、干净的工程工作台:白色表面、石墨文字、克制的青色信号;近乎不可见的网格与柔和景深。安静、精密、易读。
+
+## 深色模式
+
+深邃的计算环境:石墨层次、冷青信号、极淡网格、漂浮的遥测与线框几何。焦点始终在运行中的 Agent 上。
+
+两套主题共享同一套语义 token 系统,跟随系统 `prefers-color-scheme` 自动切换。界面不提供主题开关。
+
+## 安装
+
+**从 GitHub 安装(推荐):**
+
+```bash
+dsh plugin --profile <profile> add https://github.com/seedaylight/dsh-workbench-ui.git
+```
+
+**本地副本安装**(用于开发或离线环境):
+
+```bash
+git clone https://github.com/seedaylight/dsh-workbench-ui.git
+dsh plugin --profile <profile> add ./dsh-workbench-ui
+```
+
+宿主端在 harness web 服务器上注册两个同源端点(`/__dsh-workbench-ui__/health`、`/__dsh-workbench-ui__/snapshot`);客户端每秒轮询一次快照。
+
+## 卸载
+
+```bash
+dsh plugin remove dsh-workbench-ui
+```
+
+## 环境要求
+
+DeepSeek Harness(dsh)Web 客户端 · Node.js ≥ 18。CSS 针对当前 harness 构建的 DOM(类名哈希)编写;harness 升级后可能需要少量选择器刷新——这是社区 UI 插件的正常情况。
+
+## 隐私
+
+无遥测、无分析、无任何外部请求。所有数值来自本地会话,在 harness 进程内计算。遥测端点为同源只读快照。插件不包含任何凭据、令牌、个人信息或机器路径。
+
+## 许可
+
+MIT。本项目是 DeepSeek Harness 的独立社区插件;产品及其品牌归原所有者。

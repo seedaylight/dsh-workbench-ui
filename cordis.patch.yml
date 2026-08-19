@@ -1,0 +1,7 @@
+# dsh-workbench-ui bundle patch: registers the plugin row in the web roster.
+# Install with `dsh plugin --profile <name> add <path-or-git-url>` — the row
+# lands in the browser roster and the host Loader without any harness-repo
+# edits. Uninstall with `dsh plugin remove dsh-workbench-ui`.
+- insert:
+    - id: dsh-workbench-ui
+      name: 'dsh-workbench-ui'

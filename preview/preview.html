@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench — Static Preview</title>
+<style>
+  :root{
+    --ws-accent:#0E7C8C;--ws-accent-strong:#0A6B76;--ws-accent-contrast:#FFFFFF;
+    --ws-accent-dim:rgba(14,124,140,.07);--ws-accent-line:rgba(14,124,140,.30);
+    --ws-success:#2FA36B;
+    --ws-bg0:#FFFFFF;--ws-bg1:#F5F5F7;--ws-bg2:#FFFFFF;--ws-bg3:#FAFAFC;--ws-bg4:#E8E8ED;
+    --ws-border1:#E5E5EA;--ws-border2:#D2D2D7;
+    --ws-text1:#1D1D1F;--ws-text2:#6E6E73;--ws-text3:#A1A1A6;
+    --ws-warn:#B0822A;--ws-error:#C2453F;--ws-info:#2E7DA6;
+    --ws-glow:rgba(14,124,140,.07);--ws-error-glow:rgba(194,69,63,.08);
+    --ws-grid-line:rgba(29,29,31,.035);--ws-grid-major:rgba(29,29,31,.05);--ws-scan:rgba(14,124,140,.045);
+    --ws-shadow:0 12px 32px rgba(0,0,0,.10);
+    --ws-vignette:rgba(0,0,0,.03);
+    --ws-sidebar:#F5F5F7;
+    --ws-mono:'JetBrains Mono','IBM Plex Mono','SF Mono',Menlo,monospace;
+    --ws-sans:'Inter','Geist',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+    --ws-ease:cubic-bezier(.16,.84,.32,1);
+  }
+  body[data-ds-dark-theme]{
+    --ws-accent:#53C6E8;--ws-accent-strong:#7FDCF2;--ws-accent-contrast:#04121A;
+    --ws-accent-dim:rgba(83,198,232,.09);--ws-accent-line:rgba(83,198,232,.30);
+    --ws-success:#3BE8A0;
+    --ws-bg0:#07090C;--ws-bg1:#0C1015;--ws-bg2:#111820;--ws-bg3:#16202A;--ws-bg4:#1D2730;
+    --ws-border1:#18222B;--ws-border2:#1D2730;
+    --ws-text1:#E8F0F5;--ws-text2:#93A4B0;--ws-text3:#5C6B77;
+    --ws-warn:#E0A94E;--ws-error:#E05F6A;--ws-info:#4FB8D8;
+    --ws-glow:rgba(83,198,232,.10);
+    --ws-vignette:rgba(0,0,0,.22);
+    --ws-sidebar:#0A0D10;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ws-bg0);color:var(--ws-text1);font-family:var(--ws-sans);font-size:13px;
+    -webkit-font-smoothing:antialiased;transition:background-color .4s var(--ws-ease),color .4s var(--ws-ease)}
+  .frame{position:relative;height:100vh;display:grid;grid-template-columns:168px 1fr;border:1px solid var(--ws-border1);
+    box-shadow:inset 0 0 0 1px var(--ws-border1)}
+  .side{background:var(--ws-sidebar);border-right:1px solid var(--ws-border1);padding:14px 10px;font-family:var(--ws-mono)}
+  .sec{font-size:9px;letter-spacing:.16em;color:var(--ws-text3);text-transform:uppercase;margin:14px 0 6px}
+  .row{padding:4px 8px;border-radius:4px;font-size:11px;color:var(--ws-text2);display:flex;align-items:center;gap:8px}
+  .row.sel{background:var(--ws-accent-dim);color:var(--ws-text1)}
+  .row.sel::before{content:"";width:2px;height:14px;background:var(--ws-accent)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ws-accent);display:inline-block}
+  .main{display:flex;flex-direction:column;min-width:0}
+  .head{display:flex;align-items:center;gap:10px;padding:10px 16px 0;border-bottom:1px solid var(--ws-border1)}
+  .crumbs{font-family:var(--ws-mono);font-size:11px;color:var(--ws-text2)}
+  .crumbs b{color:var(--ws-text1);font-weight:500}
+  .tabs{margin-top:6px;display:flex;gap:22px;padding-left:6px}
+  .tab{font-family:var(--ws-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ws-text3);padding-bottom:9px}
+  .tab.on{color:var(--ws-accent);border-bottom:1px solid var(--ws-accent)}
+  .chip{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--ws-border1);border-radius:4px;
+    padding:4px 8px;font-family:var(--ws-mono);font-size:9px;letter-spacing:.08em;color:var(--ws-text3);text-transform:uppercase}
+  .stream{flex:1;overflow:auto;padding:16px calc(16px + 4%);font-family:var(--ws-mono)}
+  .input{display:inline-block;border:1px solid var(--ws-border1);border-radius:6px;background:var(--ws-bg1);
+    padding:8px 12px;font-size:12px;color:var(--ws-text1)}
+  .input .lbl{display:block;font-size:8px;letter-spacing:.14em;color:var(--ws-text3);margin-bottom:4px}
+  .reason{margin:16px 0;padding-left:10px;border-left:1px solid var(--ws-border2)}
+  .reason .t{font-size:9px;letter-spacing:.16em;color:var(--ws-text3);margin-bottom:8px}
+  .r{font-size:11px;color:var(--ws-text3);margin:4px 0;padding-left:10px;position:relative}
+  .r::before{content:"";position:absolute;left:-10px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--ws-text3)}
+  .r.cur{color:var(--ws-text2)}
+  .r.cur::before{background:var(--ws-accent)}
+  .r.cur::after{content:"▌";color:var(--ws-accent);margin-left:4px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .tool{border:1px solid var(--ws-border1);border-radius:6px;background:var(--ws-bg1);padding:8px 12px;font-size:11px;color:var(--ws-text1);margin:10px 0}
+  .tool small{color:var(--ws-text3)}
+  .result{font-size:9px;letter-spacing:.16em;color:var(--ws-text3);margin-top:14px}
+  .core{border:1px solid var(--ws-border1);border-radius:6px;background:linear-gradient(180deg,var(--ws-bg1),var(--ws-bg2));
+    margin:0 auto;width:min(780px,94%);padding:8px 10px;position:relative}
+  .core::before{content:"";position:absolute;inset:3px;pointer-events:none;opacity:.5;
+    background:linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 0 0/8px 1px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 0 0/1px 8px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 100% 0/8px 1px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 100% 0/1px 8px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 0 100%/8px 1px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 0 100%/1px 8px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 100% 100%/8px 1px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 100% 100%/1px 8px no-repeat}
+  .core-row{display:flex;align-items:center;gap:10px;font-family:var(--ws-mono)}
+  .mark{width:13px;height:13px;flex:none;
+    background:radial-gradient(circle 1.5px at 50% 50%,var(--ws-accent) 99%,transparent),
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 0 0/5px 1px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 0 0/1px 5px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 0 100%/5px 1px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 0 100%/1px 5px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 100% 0/5px 1px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 100% 0/1px 5px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 100% 100%/5px 1px no-repeat,
+      linear-gradient(var(--ws-accent-line),var(--ws-accent-line)) 100% 100%/1px 5px no-repeat,
+      linear-gradient(45deg,transparent 46%,var(--ws-accent) 46% 54%,transparent 54%) 50% 50%/9px 9px no-repeat}
+  .tasklbl{font-size:9px;letter-spacing:.14em;color:var(--ws-text3)}
+  .tasklbl::before{content:"02 · "}
+  .task{font-size:11px;color:var(--ws-text1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta{margin-left:auto;font-size:9.5px;color:var(--ws-text3);white-space:nowrap}
+  .phases{display:flex;align-items:center;gap:6px;font-family:var(--ws-mono);margin-top:6px}
+  .ph{font-size:8.5px;color:var(--ws-text3);display:flex;gap:3px;align-items:center}
+  .ph.done{color:var(--ws-text2)} .ph.done b{color:var(--ws-success);font-weight:400}
+  .ph.cur{color:var(--ws-accent)} .ph.cur b{font-weight:400}
+  .pipe{flex:1;height:1px;background:var(--ws-border2);min-width:5px}
+  .pipe.on{background:repeating-linear-gradient(90deg,var(--ws-accent) 0 3px,transparent 3px 7px)}
+  .proc{margin-top:6px;font-family:var(--ws-mono);font-size:10.5px;color:var(--ws-text2)}
+  .proc::after{content:"▌";color:var(--ws-accent);margin-left:4px;animation:blink 1.1s steps(1) infinite}
+  .console{width:min(780px,94%);margin:8px auto 0;border:1px solid var(--ws-border2);border-left:2px solid var(--ws-border2);
+    border-radius:6px;background:var(--ws-bg1);padding:10px 12px;font-family:var(--ws-mono);font-size:12px;color:var(--ws-text1)}
+  .console .prompt{color:var(--ws-accent);margin-right:6px}
+  .statusbar{width:min(780px,94%);margin:4px auto 0;padding:4px 10px;border-top:1px solid var(--ws-border1);
+    font-family:var(--ws-mono);font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--ws-text3);display:flex;gap:14px}
+  .statusbar .on{color:var(--ws-accent)}
+  .switcher{position:fixed;right:12px;bottom:12px;z-index:50;display:flex;gap:6px}
+  .switcher button{border:1px solid var(--ws-border2);background:var(--ws-bg2);color:var(--ws-text2);border-radius:4px;
+    padding:5px 10px;font-family:var(--ws-mono);font-size:10px;cursor:pointer}
+  .switcher button.on{color:var(--ws-accent);border-color:var(--ws-accent-line)}
+  .note{position:fixed;left:12px;bottom:12px;font-family:var(--ws-mono);font-size:9px;color:var(--ws-text3);letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="side">
+    <div class="sec">Workspace</div>
+    <div class="row sel"><span class="dot"></span>ui2</div>
+    <div class="sec">Sessions</div>
+    <div class="row sel">Current session</div>
+    <div class="row">Debug session</div>
+    <div class="sec">Agents</div>
+    <div class="row"><span class="dot"></span>Agent 01</div>
+    <div class="row">Agent 02</div>
+    <div class="sec">Git</div>
+    <div class="row">main · 4M 2A</div>
+  </div>
+  <div class="main">
+    <div class="head">
+      <div class="crumbs">ui2 <b>/ session</b></div>
+      <div class="chip"><span class="mark"></span>SYS <span style="color:var(--ws-accent)">●</span> ONLINE · AGENT <span style="color:var(--ws-accent)">●</span> PROCESSING</div>
+    </div>
+    <div class="tabs">
+      <div class="tab">Chat</div>
+      <div class="tab on">Trajectory</div>
+    </div>
+    <div class="stream">
+      <div class="input"><span class="lbl">INPUT</span>Refactor the auth middleware</div>
+      <div class="reason">
+        <div class="t">REASONING</div>
+        <div class="r">scanning workspace</div>
+        <div class="r">reading dependency graph</div>
+        <div class="r">comparing implementation paths</div>
+        <div class="r cur">resolving optimal strategy</div>
+      </div>
+      <div class="tool">read <small>· src/auth/middleware.ts &nbsp; 2,841 bytes · ok</small></div>
+      <div class="result">RESULT</div>
+      <div style="font-size:12px;color:var(--ws-text1)">Changed authentication middleware.</div>
+    </div>
+    <div class="core">
+      <div class="core-row">
+        <span class="mark"></span>
+        <span class="tasklbl">TASK</span>
+        <span class="task">Refactor the auth middleware</span>
+        <span class="meta">AGENT 01 · EXECUTING · RT 03:82</span>
+      </div>
+      <div class="phases">
+        <span class="ph done"><b>✓</b>ANALYZE</span><span class="pipe on"></span>
+        <span class="ph done"><b>✓</b>PLAN</span><span class="pipe on"></span>
+        <span class="ph cur"><b>●</b>EXECUTE</span><span class="pipe"></span>
+        <span class="ph">○OBSERVE</span><span class="pipe"></span>
+        <span class="ph">○VERIFY</span><span class="pipe"></span>
+        <span class="ph">○COMPLETE</span>
+      </div>
+      <div class="proc">EXECUTING — read src/auth/middleware.ts</div>
+    </div>
+    <div class="console"><span class="prompt">&gt;</span>Describe task...<span style="color:var(--ws-accent)">▌</span></div>
+    <div class="statusbar">
+      <span class="on">● Online</span><span>|</span><span>Git main 4M</span><span>|</span><span>Agent Executing</span><span>|</span><span>Model dsh</span><span>|</span><span>Tok 1.2k</span><span>|</span><span>RT 03:82</span>
+    </div>
+  </div>
+</div>
+<div class="note">WORKBENCH · STATIC PREVIEW</div>
+<div class="switcher">
+  <button id="b-light" class="on">Light</button>
+  <button id="b-dark">Dark</button>
+</div>
+<script>
+  const setTheme = (dark) => {
+    document.body.toggleAttribute('data-ds-dark-theme', dark)
+    document.getElementById('b-light').classList.toggle('on', !dark)
+    document.getElementById('b-dark').classList.toggle('on', dark)
+  }
+  document.getElementById('b-light').onclick = () => setTheme(false)
+  document.getElementById('b-dark').onclick = () => setTheme(true)
+  setTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+</script>
+</body>
+</html>
