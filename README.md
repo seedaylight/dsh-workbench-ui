@@ -28,8 +28,8 @@
 - **Telemetry field** — far / mid / near depth layers, real data only, agent-state-reactive.
 - **Signature mark** — an original `[ · ]` bracket-node-diagonal mark and a letterspaced wordmark.
 - **System chip & status bar** — system / agent state in the header; git, model, tokens and runtime at the bottom.
-- **Command palette** — `⌘K` (keyboard only, no UI chrome).
-- **Privacy mask** — `⌘⇧P` blurs project/session names, paths and telemetry before screenshots (visual only, data untouched).
+- **Command palette** — `⌘K` / `Ctrl+K` (keyboard only, no UI chrome).
+- **Privacy mask** — `⌘⇧P` / `Ctrl+Shift+P` blurs project/session names, paths and telemetry before screenshots (visual only, data untouched).
 - **Performance** — all effects are CSS transforms / opacity / background-position; `prefers-reduced-motion` fully respected.
 
 ## Design details
@@ -58,12 +58,16 @@ Both themes share one semantic token system and follow the OS `prefers-color-sch
 dsh plugin --profile <profile> add https://github.com/seedaylight/dsh-workbench-ui.git
 ```
 
+Works on macOS, Windows (PowerShell or cmd), and Linux — the `dsh plugin` command is identical.
+
 **From a local copy** (for development or offline use):
 
 ```bash
 git clone https://github.com/seedaylight/dsh-workbench-ui.git
 dsh plugin --profile <profile> add ./dsh-workbench-ui
 ```
+
+On Windows, use the same commands in PowerShell; in cmd, replace `./dsh-workbench-ui` with `dsh-workbench-ui` (or an absolute path).
 
 The host half registers two same-origin endpoints (`/__dsh-workbench-ui__/health`, `/__dsh-workbench-ui__/snapshot`); the client polls the snapshot once per second.
 
@@ -80,6 +84,15 @@ DeepSeek Harness (dsh) with the web client · Node.js ≥ 18. The CSS targets th
 ## Privacy
 
 No telemetry, no analytics, no external requests. All values come from your local session, computed inside the harness process. The telemetry endpoints are same-origin read-only snapshots. The plugin ships no credentials, no tokens, no personal data, no machine paths.
+
+## Keyboard shortcuts
+
+| Action | macOS | Windows / Linux |
+| --- | --- | --- |
+| Command palette | `⌘K` | `Ctrl+K` |
+| Privacy mask (screenshots) | `⌘⇧P` | `Ctrl+Shift+P` |
+| Toggle workspace sidebar | `⌘\` | `Ctrl+\` |
+| Toggle details panel | `⌘J` | `Ctrl+J` |
 
 ## License
 

@@ -28,8 +28,8 @@
 - **遥测场** —— 远 / 中 / 近三层深度,仅真实数据,随 Agent 状态变化。
 - **签名标识** —— 原创 `[ · ]` 方括号-节点-对角线标识 + 大字距 wordmark。
 - **系统芯片与状态栏** —— 顶部系统与 Agent 状态;底部 Git、模型、令牌与运行时长。
-- **命令面板** —— `⌘K`(纯键盘,无 UI 元素)。
-- **截图隐私模式** —— `⌘⇧P` 一键模糊项目/会话名、路径与遥测数据,方便截图(纯视觉蒙版,数据不动)。
+- **命令面板** —— `⌘K` / `Ctrl+K`(纯键盘,无 UI 元素)。
+- **截图隐私模式** —— `⌘⇧P` / `Ctrl+Shift+P` 一键模糊项目/会话名、路径与遥测数据,方便截图(纯视觉蒙版,数据不动)。
 - **性能** —— 全部特效为 CSS transform / opacity / background-position;完整支持 `prefers-reduced-motion`。
 
 ## 设计细节
@@ -58,12 +58,16 @@
 dsh plugin --profile <profile> add https://github.com/seedaylight/dsh-workbench-ui.git
 ```
 
+macOS、Windows(PowerShell 或 cmd)、Linux 均可用,`dsh plugin` 命令完全一致。
+
 **本地副本安装**(用于开发或离线环境):
 
 ```bash
 git clone https://github.com/seedaylight/dsh-workbench-ui.git
 dsh plugin --profile <profile> add ./dsh-workbench-ui
 ```
+
+Windows 上同样在 PowerShell 中使用以上命令;在 cmd 中,将 `./dsh-workbench-ui` 换成 `dsh-workbench-ui`(或绝对路径)。
 
 宿主端在 harness web 服务器上注册两个同源端点(`/__dsh-workbench-ui__/health`、`/__dsh-workbench-ui__/snapshot`);客户端每秒轮询一次快照。
 
@@ -80,6 +84,15 @@ DeepSeek Harness(dsh)Web 客户端 · Node.js ≥ 18。CSS 针对当前 harness 
 ## 隐私
 
 无遥测、无分析、无任何外部请求。所有数值来自本地会话,在 harness 进程内计算。遥测端点为同源只读快照。插件不包含任何凭据、令牌、个人信息或机器路径。
+
+## 快捷键
+
+| 功能 | macOS | Windows / Linux |
+| --- | --- | --- |
+| 命令面板 | `⌘K` | `Ctrl+K` |
+| 截图隐私模式 | `⌘⇧P` | `Ctrl+Shift+P` |
+| 收起/展开工作区侧栏 | `⌘\` | `Ctrl+\` |
+| 打开详情面板 | `⌘J` | `Ctrl+J` |
 
 ## 许可
 
