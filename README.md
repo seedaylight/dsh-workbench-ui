@@ -52,22 +52,22 @@ Both themes share one semantic token system and follow the OS `prefers-color-sch
 
 ## Install
 
-**From GitHub (recommended):**
-
-```bash
-dsh plugin --profile web add https://github.com/seedaylight/dsh-workbench-ui.git
-```
-
-Replace `web` with your profile name if you use another one (`default`, `tui`, …). Works on macOS, Windows (PowerShell or cmd), and Linux — the `dsh plugin` command is identical.
-
-**From a local copy** (for development or offline use):
+**From a local copy (recommended — works even when GitHub downloads time out):**
 
 ```bash
 git clone https://github.com/seedaylight/dsh-workbench-ui.git
 dsh plugin --profile web add ./dsh-workbench-ui
 ```
 
-On Windows, use the same commands in PowerShell; in cmd, replace `./dsh-workbench-ui` with `dsh-workbench-ui` (or an absolute path).
+Replace `web` with your profile name if you use another one (`default`, `tui`, …). Works on macOS, Windows (PowerShell or cmd), and Linux — the `dsh plugin` command is identical. On Windows cmd, replace `./dsh-workbench-ui` with `dsh-workbench-ui` (or an absolute path).
+
+**Directly from GitHub:**
+
+```bash
+dsh plugin --profile web add https://github.com/seedaylight/dsh-workbench-ui.git
+```
+
+If this fails with a download timeout (`codeload.github.com … error 23`), just use the local-copy method above — it avoids the tarball download entirely. The plugin has no build scripts, so a pnpm `allowBuilds` warning printed alongside a failure can be ignored; retry or switch to the local method.
 
 The host half registers two same-origin endpoints (`/__dsh-workbench-ui__/health`, `/__dsh-workbench-ui__/snapshot`); the client polls the snapshot once per second.
 

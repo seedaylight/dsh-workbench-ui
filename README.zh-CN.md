@@ -52,22 +52,22 @@
 
 ## 安装
 
-**从 GitHub 安装(推荐):**
-
-```bash
-dsh plugin --profile web add https://github.com/seedaylight/dsh-workbench-ui.git
-```
-
-如果你使用其他 profile(`default`、`tui` 等),把 `web` 换成你的 profile 名。macOS、Windows(PowerShell 或 cmd)、Linux 均可用,`dsh plugin` 命令完全一致。
-
-**本地副本安装**(用于开发或离线环境):
+**本地副本安装(推荐——GitHub 下载超时时也能用):**
 
 ```bash
 git clone https://github.com/seedaylight/dsh-workbench-ui.git
 dsh plugin --profile web add ./dsh-workbench-ui
 ```
 
-Windows 上同样在 PowerShell 中使用以上命令;在 cmd 中,将 `./dsh-workbench-ui` 换成 `dsh-workbench-ui`(或绝对路径)。
+如果你使用其他 profile(`default`、`tui` 等),把 `web` 换成你的 profile 名。macOS、Windows(PowerShell 或 cmd)、Linux 均可用,`dsh plugin` 命令完全一致。在 Windows cmd 中,将 `./dsh-workbench-ui` 换成 `dsh-workbench-ui`(或绝对路径)。
+
+**直接从 GitHub 安装:**
+
+```bash
+dsh plugin --profile web add https://github.com/seedaylight/dsh-workbench-ui.git
+```
+
+如果提示下载超时(`codeload.github.com … error 23`),改用上面的本地副本方式即可——它完全不经过 tar.gz 下载。插件没有构建脚本,因此安装失败时打印的 pnpm `allowBuilds` 提示可以忽略;重试或改用本地方式即可。
 
 宿主端在 harness web 服务器上注册两个同源端点(`/__dsh-workbench-ui__/health`、`/__dsh-workbench-ui__/snapshot`);客户端每秒轮询一次快照。
 

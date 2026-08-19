@@ -1,6 +1,6 @@
 {
   "name": "dsh-workbench-ui",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "A workbench-style UI for DeepSeek Harness: task panel with six-stage pipeline, telemetry field, command console, dual light/dark themes, privacy mask for screenshots. | 为 DeepSeek Harness 打造的工作台式 UI:任务面板与六阶段流水线、遥测场、命令控制台、浅色/深色主题、截图隐私模式。",
   "license": "MIT",
   "type": "module",
