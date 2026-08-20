@@ -97,7 +97,7 @@ dsh plugin --profile web remove dsh-workbench-ui
 
 ## 环境要求
 
-DeepSeek Harness(dsh)Web 客户端 · Node.js ≥ 18。CSS 针对当前 harness 构建的 DOM(类名哈希)编写;harness 升级后可能需要少量选择器刷新——这是社区 UI 插件的正常情况。
+DeepSeek Harness(dsh)Web 客户端 · Node.js ≥ 18。已在 dsh `0.1.0-rc.7` 上测试通过。CSS 针对当前 harness 构建的 DOM(类名哈希)编写;harness 升级后可能需要少量选择器刷新——这是社区 UI 插件的正常情况。
 
 ## 隐私
 

@@ -97,7 +97,7 @@ The host half registers two same-origin endpoints (`/__dsh-workbench-ui__/health
 
 ## Requirements
 
-DeepSeek Harness (dsh) with the web client · Node.js ≥ 18. The CSS targets the current harness build's DOM (class-name hashes); a harness upgrade may need a small selector refresh — normal for community UI plugins.
+DeepSeek Harness (dsh) with the web client · Node.js ≥ 18. Tested against dsh `0.1.0-rc.7`. The CSS targets the current harness build's DOM (class-name hashes); a harness upgrade may need a small selector refresh — normal for community UI plugins.
 
 ## Privacy
 
