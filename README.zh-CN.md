@@ -128,16 +128,6 @@ DeepSeek Harness(dsh)Web 客户端 · Node.js ≥ 18。已在 dsh `0.1.0-rc.7` �
 2. 仍失败的话,验证 bundle 是否正常提供:打开 `http://127.0.0.1:3080/plugins/dsh-workbench-ui/client.js`——应返回脚本内容而非错误页。
 3. 用本地副本重新安装,排除 GitHub 下载不完整(见 [安装](#安装))。
 
-## 发布
-
-每次发版都会更新 `package.json`、提交、打 `v<版本号>` tag 并推送两者——确保 GitHub 上的 tag 始终与发布版本一致。
-
-```bash
-./release.sh 0.3.4 "本次更新的内容"
-```
-
-脚本会自动重试推送(GitHub 网络可能不稳定),并在之后验证远程 tag 已就位。
-
 ## 许可
 
 MIT。本项目是 DeepSeek Harness 的独立社区插件;产品及其品牌归原所有者。
