@@ -128,6 +128,16 @@ Verify which bundle is actually served: open `http://127.0.0.1:3080/plugins/dsh-
 2. If it still fails, verify the bundle is served: open `http://127.0.0.1:3080/plugins/dsh-workbench-ui/client.js` — it should return the script, not an error page.
 3. Reinstall from a local copy to rule out a partial GitHub download (see [Install](#install)).
 
+## Releasing
+
+Every release bumps `package.json`, commits, tags `v<version>`, and pushes both — so the GitHub tag always matches the published version.
+
+```bash
+./release.sh 0.3.4 "what changed in this release"
+```
+
+The script retries the pushes (GitHub connectivity can be flaky) and verifies the tag on the remote afterwards.
+
 ## License
 
 MIT. This is an independent community plugin for DeepSeek Harness; the product and its brand belong to their respective owners.
