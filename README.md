@@ -114,6 +114,14 @@ No telemetry, no analytics, no external requests. All values come from your loca
 
 ## Troubleshooting
 
+**"Failed to apply … cannot get property "timer" without inject"** means the browser is still loading an **old cached bundle** (this error came from a pre-v0.3.1 client that used the cordis timer service). The plugin no longer uses timer — after updating the plugin, you must:
+
+1. **Reinstall the updated plugin**: `git clone` (or `git pull` in your existing clone) then `dsh plugin --profile web add ./dsh-workbench-ui`.
+2. **Restart dsh**: stop the `dsh web` process and start it again.
+3. **Hard-reload the browser** (`⌘⇧R` / `Ctrl+Shift+R`) to drop the cached script.
+
+Verify which bundle is actually served: open `http://127.0.0.1:3080/plugins/dsh-workbench-ui/client.js` and check the URL's `rev=` — current versions are `9ad8d3e93c56` or newer. A `7b447dd6b1a0` rev means an old copy is still in place.
+
 **"Failed to load plugins / bundle script … failed to load"** after a fresh install: the browser could not fetch the plugin's `client.js` — usually a dropped network connection (same cause as `codeload.github.com … error 23` install timeouts), not a code error.
 
 1. Reload the page (`⌘R` / `Ctrl+R`). If the browser had cached a partial download, a hard reload (`⌘⇧R` / `Ctrl+Shift+R`) clears it.

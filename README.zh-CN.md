@@ -114,6 +114,14 @@ DeepSeek Harness(dsh)Web 客户端 · Node.js ≥ 18。CSS 针对当前 harness 
 
 ## 故障排查
 
+**提示 "Failed to apply … cannot get property "timer" without inject"**:说明浏览器还在加载**旧的缓存 bundle**(这个错误来自 v0.3.1 之前使用 cordis timer 服务的旧版 client)。插件已不再使用 timer——更新插件后必须:
+
+1. **重装更新后的插件**:`git clone`(或在已有 clone 中 `git pull`)后执行 `dsh plugin --profile web add ./dsh-workbench-ui`。
+2. **重启 dsh**:停止 `dsh web` 进程后重新启动。
+3. **硬刷新浏览器**(`⌘⇧R` / `Ctrl+Shift+R`),清除缓存的旧脚本。
+
+验证实际加载的 bundle:打开 `http://127.0.0.1:3080/plugins/dsh-workbench-ui/client.js`,查看 URL 中的 `rev=`——当前版本应为 `9ad8d3e93c56` 或更新。若仍为 `7b447dd6b1a0`,说明旧副本还在生效。
+
 **全新安装后提示 "Failed to load plugins / bundle script … failed to load"**:浏览器没能拉取到插件的 `client.js`——通常是网络连接中断(与安装时 `codeload.github.com … error 23` 超时同因),不是代码错误。
 
 1. 刷新页面(`⌘R` / `Ctrl+R`)。如果浏览器缓存了不完整的下载,用硬刷新(`⌘⇧R` / `Ctrl+Shift+R`)清除。
